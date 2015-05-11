@@ -1,1 +1,19 @@
-Welcome to the etsy-convos wiki!
+Please refer to the following:
+
+* [Design](https://github.com/jessehon/etsy-convos/wiki/Design)
+
+With django rest framework, you are able to communicate with a number of different formats but by default json and api. Pass in the GET param format=json to view the responses as json.
+
+* [Messages API](https://github.com/jessehon/etsy-convos/wiki/Messages-API)
+* [Threads API](https://github.com/jessehon/etsy-convos/wiki/Threads-API)
+* [Thread-Messages API](https://github.com/jessehon/etsy-convos/wiki/Thread-Messages-API)
+
+Todo:
+* Implement POST /api/threads/read
+* Implement POST /api/threads/unread
+* Implement DELETE /api/threads/
+* Implement GET /api/threads/?folders=trashed
+* Add ability to restore deleted messages
+* Add validation for sending message to yourself
+* Clean up horrible Django ORM workaround to do SELECT EXISTS without reverting to plain SQL
+* Add more tests to cover model/query methods
