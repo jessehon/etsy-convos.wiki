@@ -45,5 +45,3 @@ Finally, all the information can be stored as a single table, where the first re
 
 Ultimately selected the design-1 due to it's simplicity and my assumptions given the assignment requirements.
 
-## Pagination
-
