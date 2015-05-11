@@ -12,7 +12,15 @@ Creates a new thread with a new message with the sender as the current user.
 | recipient     | Int             | Unique id of the user that received this message |
 | subject       | Char            | Subject of the thread/message - will be the same for every message in the thread |
 | body          | Char            | Body content of the message |
-| is_read       | Bool (optional) | Boolean of whether the message is read  |
+
+Example:
+```json
+{
+    "recipient": 1,
+    "subject": "Hello world",
+    "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam euismod, ante a tincidunt suscipit, ex arcu malesuada nunc",
+}
+```
 
 ### Response (201 CREATED):
 
