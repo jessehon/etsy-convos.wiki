@@ -14,7 +14,7 @@ Creates a new thread with a new message with the sender as the current user.
 | body          | Char            | Body content of the message |
 | is_read       | Bool (optional) | Boolean of whether the message is read  |
 
-### Response (201 Created):
+### Response (201 CREATED):
 
 | Field         | Type        | Description   |
 | ------------- | ------------| ------------- |
@@ -48,7 +48,7 @@ GET /api/messages/:message_id/
 
 Retrieves the message that matches the `message_id` parameter
 
-### Response:
+### Response (200 OK):
 
 | Field         | Type        | Description   |
 | ------------- | ------------| ------------- |
@@ -83,6 +83,8 @@ DELETE /api/messages/:message_id/
 
 Soft deletes the message that matches the `message_id` parameter, setting the `deleted_at` to current timestamp
 
+### Response (204 NO CONTENT)
+
 ___
 ## Read/Unread Message
 
@@ -94,7 +96,7 @@ POST /api/messages/:message_id/unread/
 
 Marks the current message as read or unread, setting the `read_at` to current timestamp or null.
 
-### Response:
+### Response (200 OK):
 
 | Field         | Type        | Description   |
 | ------------- | ------------| ------------- |
