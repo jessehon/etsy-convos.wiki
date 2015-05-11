@@ -7,8 +7,6 @@ POST /api/messages/
 
 Creates a new thread with a new message with the sender as the current user.
 
-### Request:
-
 | Field         | Type            | Description   |
 | ------------- | ----------------| ------------- |
 | recipient     | Int             | Unique id of the user that received this message |
