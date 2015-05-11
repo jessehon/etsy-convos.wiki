@@ -1,3 +1,5 @@
+# Retrieve Message
+
 ## Request:
 ```json
 GET /messages/:message_id
@@ -9,14 +11,13 @@ Retrieves the message that matches the `message_id` parameter
 
 | Field         | Type        | Description   |
 | ------------- | ------------| ------------- |
-| id            | Int (R)     | Unique id of the message |
-| thread        | Int (R)     | Unique id of the thread that this message belongs to |
-| sender        | Int (R)     | Unique id of the user that sent this message |
-| recipient     | Int (R)     | Unique id of the user that received this message |
-| subject       | Char (R)    | Subject of the thread/message - will be the same for every message in the thread |
-| body          | Char (R)    | Body content of the message |
-| read_at       | Char (R)    | Timestamp of when the current accessing user has first read the message  |
-| deleted_at    | Char (R)    | Timestamp of when the current accessing user has deleted the message  |
+| id            | Int         | Unique id of the message |
+| thread        | Int         | Unique id of the thread that this message belongs to |
+| sender        | Int         | Unique id of the user that sent this message |
+| recipient     | Int         | Unique id of the user that received this message |
+| subject       | Char        | Subject of the thread/message - will be the same for every message in the thread |
+| body          | Char        | Body content of the message |
+| is_read       | Bool        | Boolean of whether the message is read  |
 
 ## Example:
 ```json
@@ -27,10 +28,12 @@ Retrieves the message that matches the `message_id` parameter
     "recipient": 1,
     "subject": "Hello world",
     "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam euismod, ante a tincidunt suscipit, ex arcu malesuada nunc",
-    "read_at": null,
-    "deleted_at": null
+    "is_read": false
 }
 ```
+
+___
+# Delete Message
 
 ## Request:
 ```json
@@ -39,32 +42,8 @@ DELETE /messages/:message_id
 
 Soft deletes the message that matches the `message_id` parameter, setting the `deleted_at` to current timestamp
 
-## Response:
-
-| Field         | Type        | Description   |
-| ------------- | ------------| ------------- |
-| id            | Int (R)     | Unique id of the message |
-| thread        | Int (R)     | Unique id of the thread that this message belongs to |
-| sender        | Int (R)     | Unique id of the user that sent this message |
-| recipient     | Int (R)     | Unique id of the user that received this message |
-| subject       | Char (R)    | Subject of the thread/message - will be the same for every message in the thread |
-| body          | Char (R)    | Body content of the message |
-| read_at       | Char (R)    | Timestamp of when the current accessing user has first read the message |
-| deleted_at    | Char (R)    | Timestamp of when the current accessing user has deleted the message |
-
-## Example:
-```json
-{
-    "id": 3,
-    "thread": 1,
-    "sender": 2,
-    "recipient": 1,
-    "subject": "Hello world",
-    "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam euismod, ante a tincidunt suscipit, ex arcu malesuada nunc",
-    "read_at": null,
-    "deleted_at": "2015-05-09T10:24:15Z"
-}
-```
+___
+# Read/Unread Message
 
 ## Request:
 ```json
@@ -78,13 +57,13 @@ Marks the current message as read or unread, setting the `read_at` to current ti
 
 | Field         | Type        | Description   |
 | ------------- | ------------| ------------- |
-| id            | Int (R)     | Unique id of the message |
-| sender        | Int (R)     | Unique id of the user that sent this message |
-| recipient     | Int (R)     | Unique id of the user that received this message |
-| subject       | Char (R)    | Subject of the thread/message - will be the same for every message in the thread |
-| body          | Char (R)    | Body content of the message |
-| read_at       | Char (R)    | Timestamp of when the current accessing user has first read the message  |
-| deleted_at    | Char (R)    | Timestamp of when the current accessing user has deleted the message  |
+| id            | Int         | Unique id of the message |
+| thread        | Int         | Unique id of the thread that this message belongs to |
+| sender        | Int         | Unique id of the user that sent this message |
+| recipient     | Int         | Unique id of the user that received this message |
+| subject       | Char        | Subject of the thread/message - will be the same for every message in the thread |
+| body          | Char        | Body content of the message |
+| is_read       | Bool        | Boolean of whether the message is read  |
 
 ## Example:
 ```json
@@ -95,7 +74,6 @@ Marks the current message as read or unread, setting the `read_at` to current ti
     "recipient": 1,
     "subject": "Hello world",
     "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam euismod, ante a tincidunt suscipit, ex arcu malesuada nunc",
-    "read_at": "2015-05-08T10:24:15Z",
-    "deleted_at": null
+    "is_read": true
 }
 ```
