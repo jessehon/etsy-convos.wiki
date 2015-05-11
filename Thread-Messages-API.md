@@ -56,7 +56,7 @@ Retrieves a list of messages that is part of this thread that is not deleted. Re
 | id            | Int         | Unique id of the message |
 | sender        | Int         | Unique id of the user that sent this message |
 | recipient     | Int         | Unique id of the user that received this message |
-| body          | Char        | Body content of the message |
+| body_excerpt  | Char        | First 50 characters of the 'body' with trailing "..." if necessary |
 | is_read       | Bool        | Boolean of whether the message is read  |
 
 ### Example:
