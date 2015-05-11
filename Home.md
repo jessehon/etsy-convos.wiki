@@ -13,10 +13,11 @@ Todo:
 * Implement POST /api/threads/unread
 * Implement DELETE /api/threads/
 * Implement GET /api/threads/?folders=trashed
-* Add indexes to deleted_at timestamp fields
-* Add ability to restore deleted messages
-* Add validation for sending message to yourself
-* Implement pagination, caching
 * Clean up and refactor perform_create message triggers into signals
 * Clean up horrible Django ORM workaround to do SELECT EXISTS without reverting to plain SQL
+* Remove unused dependencies/template code
+* Add indexes to deleted_at timestamp fields
+* Add ability to restore deleted messages
+* Add validation to prevent sending message to yourself
+* Implement pagination, caching
 * Add more tests to cover model/query methods
