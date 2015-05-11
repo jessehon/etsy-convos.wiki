@@ -13,6 +13,7 @@ Todo:
 * Implement POST /api/threads/unread
 * Implement DELETE /api/threads/
 * Implement GET /api/threads/?folders=trashed
+* Add indexes to deleted_at timestamp fields
 * Add ability to restore deleted messages
 * Add validation for sending message to yourself
 * Clean up horrible Django ORM workaround to do SELECT EXISTS without reverting to plain SQL
