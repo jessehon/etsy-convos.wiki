@@ -1,11 +1,12 @@
-Request:
+## Request:
 ```json
 GET /messages/:message_id
 ```
 
 Retrieves the message that matches the `message_id` parameter
 
-Response:
+## Response:
+
 | Field         | Type        | Description   |
 | ------------- | ------------| ------------- |
 | id            | Int (R)     | Unique id of the message |
@@ -17,7 +18,7 @@ Response:
 | read_at       | Char (R)    | Timestamp of when the current accessing user has first read the message  |
 | deleted_at    | Char (R)    | Timestamp of when the current accessing user has deleted the message  |
 
-Example:
+## Example:
 ```json
 {
     "id": 3,
@@ -31,14 +32,15 @@ Example:
 }
 ```
 
-Request:
+## Request:
 ```json
 DELETE /messages/:message_id
 ```
 
 Soft deletes the message that matches the `message_id` parameter, setting the `deleted_at` to current timestamp
 
-Response:
+## Response:
+
 | Field         | Type        | Description   |
 | ------------- | ------------| ------------- |
 | id            | Int (R)     | Unique id of the message |
@@ -50,7 +52,7 @@ Response:
 | read_at       | Char (R)    | Timestamp of when the current accessing user has first read the message |
 | deleted_at    | Char (R)    | Timestamp of when the current accessing user has deleted the message |
 
-Example:
+## Example:
 ```json
 {
     "id": 3,
@@ -64,7 +66,7 @@ Example:
 }
 ```
 
-Request:
+## Request:
 ```json
 POST /messages/:message_id/read
 POST /messages/:message_id/unread
@@ -72,7 +74,8 @@ POST /messages/:message_id/unread
 
 Marks the current message as read or unread, setting the `read_at` to current timestamp or null.
 
-Response:
+## Response:
+
 | Field         | Type        | Description   |
 | ------------- | ------------| ------------- |
 | id            | Int (R)     | Unique id of the message |
@@ -83,7 +86,7 @@ Response:
 | read_at       | Char (R)    | Timestamp of when the current accessing user has first read the message  |
 | deleted_at    | Char (R)    | Timestamp of when the current accessing user has deleted the message  |
 
-Example:
+## Example:
 ```json
 {
     "id": 3,
