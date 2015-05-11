@@ -9,6 +9,7 @@ With django rest framework, you are able to communicate with a number of differe
 * [Thread-Messages API](https://github.com/jessehon/etsy-convos/wiki/Thread-Messages-API)
 
 Todo:
+* Fix weird sorting issue that is breaking a test
 * Implement POST /api/threads/read
 * Implement POST /api/threads/unread
 * Implement DELETE /api/threads/
