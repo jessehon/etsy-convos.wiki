@@ -89,7 +89,7 @@ ___
 DELETE /api/messages/:message_id/
 ```
 
-Soft deletes the message that matches the `message_id` parameter, setting the `deleted_at` to current timestamp
+Soft deletes the message that matches the `message_id` parameter, internally setting the `deleted_at` to current timestamp
 
 ### Response (204 NO CONTENT)
 
