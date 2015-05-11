@@ -1,13 +1,22 @@
-# Retrieve Message
+## Create Message
 
-## Request:
+### Request:
 ```json
-GET /messages/:message_id
+POST /api/messages/
 ```
 
-Retrieves the message that matches the `message_id` parameter
+Creates a new thread with a new message with the sender as the current user.
 
-## Response:
+### Request:
+
+| Field         | Type            | Description   |
+| ------------- | ----------------| ------------- |
+| recipient     | Int             | Unique id of the user that received this message |
+| subject       | Char            | Subject of the thread/message - will be the same for every message in the thread |
+| body          | Char            | Body content of the message |
+| is_read       | Bool (optional) | Boolean of whether the message is read  |
+
+### Response (201 Created):
 
 | Field         | Type        | Description   |
 | ------------- | ------------| ------------- |
@@ -19,7 +28,41 @@ Retrieves the message that matches the `message_id` parameter
 | body          | Char        | Body content of the message |
 | is_read       | Bool        | Boolean of whether the message is read  |
 
-## Example:
+### Example:
+```json
+{
+    "id": 3,
+    "thread": 1,
+    "sender": 2,
+    "recipient": 1,
+    "subject": "Hello world",
+    "body": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam euismod, ante a tincidunt suscipit, ex arcu malesuada nunc",
+    "is_read": false
+}
+```
+
+## Retrieve Message
+
+### Request:
+```json
+GET /api/messages/:message_id/
+```
+
+Retrieves the message that matches the `message_id` parameter
+
+### Response:
+
+| Field         | Type        | Description   |
+| ------------- | ------------| ------------- |
+| id            | Int         | Unique id of the message |
+| thread        | Int         | Unique id of the thread that this message belongs to |
+| sender        | Int         | Unique id of the user that sent this message |
+| recipient     | Int         | Unique id of the user that received this message |
+| subject       | Char        | Subject of the thread/message - will be the same for every message in the thread |
+| body          | Char        | Body content of the message |
+| is_read       | Bool        | Boolean of whether the message is read  |
+
+### Example:
 ```json
 {
     "id": 3,
@@ -33,27 +76,27 @@ Retrieves the message that matches the `message_id` parameter
 ```
 
 ___
-# Delete Message
+## Delete Message
 
-## Request:
+### Request:
 ```json
-DELETE /messages/:message_id
+DELETE /api/messages/:message_id/
 ```
 
 Soft deletes the message that matches the `message_id` parameter, setting the `deleted_at` to current timestamp
 
 ___
-# Read/Unread Message
+## Read/Unread Message
 
-## Request:
+### Request:
 ```json
-POST /messages/:message_id/read
-POST /messages/:message_id/unread
+POST /api/messages/:message_id/read/
+POST /api/messages/:message_id/unread/
 ```
 
 Marks the current message as read or unread, setting the `read_at` to current timestamp or null.
 
-## Response:
+### Response:
 
 | Field         | Type        | Description   |
 | ------------- | ------------| ------------- |
@@ -65,7 +108,7 @@ Marks the current message as read or unread, setting the `read_at` to current ti
 | body          | Char        | Body content of the message |
 | is_read       | Bool        | Boolean of whether the message is read  |
 
-## Example:
+### Example:
 ```json
 {
     "id": 3,
