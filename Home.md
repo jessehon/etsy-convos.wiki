@@ -10,6 +10,7 @@ With django rest framework, you are able to communicate with a number of differe
 
 Todo:
 * Fix weird sorting issue that is breaking a test
+* Deploy and host application to heroku
 * Implement POST /api/threads/read
 * Implement POST /api/threads/unread
 * Implement DELETE /api/threads/
