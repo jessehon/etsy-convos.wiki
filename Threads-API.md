@@ -30,24 +30,24 @@ Specifying a folder will further filter results to either the inbox or the outbo
 ```json
 [
     {
-        "id": 1,
-        "subject": "Hello world",
+        "id": 2,
+        "subject": "Another hello world",
         "last_message": {
-            "id": 4,
+            "id": 8,
             "sender": 2,
             "recipient": 1,
-            "body_excerpt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam euismod, ante a tincidunt suscipit, ex arcu malesuada nunc",
+            "body_excerpt": "Lorem ipsum dolor sit amet, consectetur adipiscin...",
             "is_read": false
         }
     },
     {
         "id": 1,
-        "subject": "Another hello world",
+        "subject": "Hello world",
         "last_message": {
             "id": 7,
             "sender": 1,
             "recipient": 3,
-            "body_excerpt": "Ipsum dolor sit amet, consectetur adipiscing elit. Nam euismod, ante a tincidunt suscipit, ex arcu malesuada nunc",
+            "body_excerpt": "Ipsum dolor sit amet, consectetur adipiscing elit...",
             "is_read": false
         }
     }
@@ -84,10 +84,10 @@ Retrieves the thread that matches the `thread_id` parameter as well as the lates
     "id": 1,
     "subject": "Hello world",
     "last_message": {
-        "id": 4,
-        "sender": 2,
-        "recipient": 1,
-        "body_excerpt": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam euismod, ante a tincidunt suscipit, ex arcu malesuada nunc",
+        "id": 7,
+        "sender": 1,
+        "recipient": 3,
+        "body_excerpt": "Ipsum dolor sit amet, consectetur adipiscing elit...",
         "is_read": false
     }
 }
