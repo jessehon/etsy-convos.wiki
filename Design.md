@@ -23,6 +23,8 @@ The image above shows 2 tables, convo_threads and convo_messages. With every con
 Even though the subject relates to the message, it remaining consistent with every message. Having to repeat this 'subject' for every single record becomes costly in terms of storage as the number of messages grow - therefore it made sense storing it with the 'convo_threads', especially since it will already require joining into that table to group the messages together. The downside is when accessing individual messages, even not wanting to see related messages, will require joining onto the 'convo_threads' table. As requirements change however, this speed to storage tradeoff may no longer be best.
 As there is only a single sender and single recipient, instead of going for a separate table and joining the data in, the sender and recipient information can be compacted into the same table as separate fields. Though this is faster without the join, it does add some complex with checks in every query to see if the user is a sender or a recipient before being able to read the 'is_read' or 'deleted_at' fields. 
 Besides the obvious primary keys and foreign keys requiring an index, I have also included them in the 'deleted_at' fields as these are very commonly used throughout to determine whether a message can be shown to the user. The downside of sharing this record for both sender and recipient means we won't be able to remove the record without affecting the other party, hence the 'deleted_at' field.
+Storing the derived 'last_message_at' field on the thread is to assist with sorting the threads by descending order.
+This is to save time from having each thread scan to look at its related messages to find the most recent record and then use that to sort. Although the 'last_message' is already fetched in some views, it is slightly different. 'last_message' depends on the user, whilst the other 'last_message_at' only saves the timestamp of the most recent overall.
 
 ![](https://raw.githubusercontent.com/jessehon/etsy-convos/master/docs/images/design-2.png)
 
@@ -39,3 +41,6 @@ Finally, all the information can be stored as a single table, where the first re
 ## Design decision
 
 Ultimately selected the design-1 due to it's simplicity and my assumptions given the assignment requirements.
+
+## Pagination
+
