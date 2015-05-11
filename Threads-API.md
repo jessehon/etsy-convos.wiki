@@ -3,11 +3,12 @@
 ### Request:
 ```json
 GET /threads/
-GET /threads/?format=inbox
-GET /threads/?format=outbox
+GET /threads/?folder=inbox
+GET /threads/?folder=outbox
 ```
 
 Retrieves a list of threads visible to the current user that is not deleted. Records are in descending order using latest message date.
+Specifying a folder will further filter results to either the inbox or the outbox (sent). As long as there is a single message inside the thread that is received by the user (deleted or not), it will appear in their inbox. Vice-versa for the outbox/sent folder.
 
 ### Response (200 OK) :
 
@@ -61,7 +62,7 @@ GET /threads/:thread_id/
 
 Retrieves the thread that matches the `thread_id` parameter as well as the latest message that is not deleted.
 
-### Response:
+### Response (200 OK):
 
 | Field         | Type        | Description   |
 | ------------- | ------------| ------------- |
